@@ -1,1 +1,5 @@
 *.csv
+*.pdf
+/results/
+.Rhistory
+.RData

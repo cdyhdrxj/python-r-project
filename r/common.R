@@ -29,4 +29,14 @@ save_plot <- function(plot, name, width = 9, height = 5) {
 	)
 }
 
+valid_locations <- function(data) {
+  data |> filter(between(latitude, -90, 90), between(longitude, -180, 180))
+}
+
+sample_rows <- function(data, limit, seed = 42) {
+  if (nrow(data) <= limit) return(data)
+  set.seed(seed)
+  slice_sample(data, n = limit)
+}
+
 theme_set(theme_minimal(base_size = 12))

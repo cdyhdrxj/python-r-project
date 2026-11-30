@@ -1,2 +1,6 @@
 *.csv
+*.pdf
+/results/
+.Rhistory
+.RData
 .venv/

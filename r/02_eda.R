@@ -140,6 +140,7 @@ run_eda <- function(df, show_plots = interactive()) {
 	}
 
 	invisible(plots)
+	save_pdf(plots, "eda")
 }
 
 run_eda_manual <- function() {

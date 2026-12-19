@@ -28,6 +28,20 @@ save_plot <- function(plot, name, width = 9, height = 5) {
 		bg = "white"
 	)
 }
+save_pdf <- function(plots, filename) {
+  cairo_pdf(
+    file.path(results_dir, paste0(filename, ".pdf")),
+    width = 10,
+    height = 7,
+    onefile = TRUE
+  )
+
+  on.exit(dev.off())
+
+  for (p in plots) {
+    print(p)
+  }
+}
 
 valid_locations <- function(data) {
   data |> filter(between(latitude, -90, 90), between(longitude, -180, 180))

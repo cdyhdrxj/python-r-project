@@ -43,6 +43,26 @@ save_pdf <- function(plots, filename) {
   }
 }
 
+regions <- tribble(
+  ~region,      ~south, ~north, ~west, ~east,
+  "Japan",          30,     46,   128,   147,
+  "California",     32,     42,  -125,  -114,
+  "Chile",         -56,    -17,   -77,   -66,
+  "Turkey",         35,     43,    25,    45
+)
+
+in_region <- function(data, box) {
+  data |> filter(between(latitude, box$south, box$north),
+                 between(longitude, box$west, box$east))
+}
+
+distance_km <- function(lat, lon, lat0, lon0) {
+  r <- pi / 180
+  a <- sin((lat - lat0) * r / 2)^2 +
+    cos(lat * r) * cos(lat0 * r) * sin((lon - lon0) * r / 2)^2
+  2 * 6371 * asin(sqrt(pmin(1, pmax(0, a))))
+}
+
 valid_locations <- function(data) {
   data |> filter(between(latitude, -90, 90), between(longitude, -180, 180))
 }
